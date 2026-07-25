@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>火綿羊 - 首席放火者</title>
+    <style>
+        /* 基礎樣式重設 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, "Microsoft JhengHei";
+        }
+
+        body {
+            background-color: #1a0f0a; /* 調整為更符合熔岩感暗色背景 */
+            color: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        /* 導覽列 */
+        header {
+            background-color: #2a1810;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff5500;
+            text-decoration: none;
+            text-shadow: 0 0 10px rgba(255, 85, 0, 0.5);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #ccc;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ff5500;
+        }
+
+        /* 主視覺區塊 */
+        .hero {
+            background: linear-gradient(135deg, #cc3300 0%, #4a0e00 100%);
+            color: white;
+            padding: 180px 20px 120px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: linear-gradient(to top, #1a0f0a, transparent);
+        }
+
+        .hero-avatar {
+            width: 130px;
+            height: 130px;
+            background-color: #2a1810;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            box-shadow: 0 0 25px #ff5500;
+            border: 3px solid #ff5500;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero .subtitle {
+            font-size: 20px;
+            color: #ffaa00;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* 區塊通用樣式 */
+        section {
+            padding: 80px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 28px;
+            position: relative;
+            padding-bottom: 10px;
+            color: #ff8800;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background-color: #ff5500;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 8px #ff5500;
+        }
+
+        /* 關於我區塊 */
+        .about-content {
+            background-color: #251610;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            text-align: center;
+            border: 1px solid #3d2318;
+        }
+
+        /* 技能區塊 */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-card {
+            background: #251610;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            text-align: center;
+            border-top: 4px solid #ff5500;
+            border-left: 1px solid #3d2318;
+            border-right: 1px solid #3d2318;
+            border-bottom: 1px solid #3d2318;
+        }
+
+        .skill-card h3 {
+            margin-bottom: 15px;
+            color: #ffaa00;
+            font-size: 22px;
+        }
+
+        /* 作品集區塊 */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-item {
+            background: #251610;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+            border: 1px solid #3d2318;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            border-color: #ff5500;
+        }
+
+        .portfolio-info {
+            padding: 20px;
+        }
+
+        .portfolio-info h3 {
+            margin-bottom: 10px;
+            color: #ffaa00;
+        }
+
+        /* 聯絡區塊 */
+        .contact-info {
+            text-align: center;
+            background-color: #251610;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            border: 1px solid #ff5500;
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .contact-info .address {
+            font-size: 22px;
+            color: #ffdd00;
+            font-weight: bold;
+            background: rgba(255, 85, 0, 0.1);
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        /* 頁尾 */
+        footer {
+            background-color: #110a06;
+            color: #888;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+            font-size: 14px;
+            border-top: 1px solid #251610;
+        }
+
+        /* RWD 手機版調整 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頂部導覽列 -->
+    <header>
+        <nav class="nav-container">
+            <a href="#" class="logo">火綿羊的熔岩空間</a>
+            <ul class="nav-links">
+                <li><a href="#about">關於執照</a></li>
+                <li><a href="#skills">核心天賦</a></li>
+                <li><a href="#portfolio">放火實績</a></li>
+                <li><a href="#contact">傳信密令</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 主視覺區 -->
+    <section class="hero">
+        <div class="hero-avatar">🐏🔥</div>
+        <h1>我是火綿羊</h1>
+        <div class="subtitle">── 國家認證 ‧ 首席放火者 ──</div>
+        <p>以溫度重塑世界，用烈焰點燃藝術。這不是破壞，而是最高規格的華麗藝術展現。</p>
+    </section>
+
+    <!-- 關於我 -->
+    <section id="about">
+        <h2 class="section-title">關於放火者</h2>
+        <div class="about-content">
+            <p>作為一名專業的放火者，我秉持著「點燃熱情，引爆視覺」的職人精神。日常在極端環境下進行各種高溫作業與能量釋放。不管是點綴夜空的慶典花火，還是點燃創意的思想火花，都在我的管轄範圍之內。</p>
+        </div>
+    </section>
+
+    <!-- 技能區塊 -->
+    <section id="skills">
+        <h2 class="section-title">核心天賦</h2>
+        <div class="skills-container">
+            <div class="skill-card">
+                <h3>羊毛火球 🔥🐑</h3>
+                <p>將蓬鬆柔軟的純天然羊毛，瞬間壓縮並注入高密度火屬性元素，形成兼具物理衝擊與持續灼燒傷害的招牌絕技。外觀可愛，威力致命。</p>
+            </div>
+            <div class="skill-card">
+                <h3>火山能量控管</h3>
+                <p>能夠精準感應並引導地底熔岩流向，將地熱轉化為日常所需的放火燃料，達成節能減碳的永續放火生態。</p>
+            </div>
+            <div class="skill-card">
+                <h3>高溫耐性護甲</h3>
+                <p>天生自帶 100% 火屬性抗性，即使肉身進出極度高溫的火山口也毫髮無傷，是放火界不可多得的奇才。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 作品集區塊 -->
+    <section id="portfolio">
+        <h2 class="section-title">歷史放火實績</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <div style="background: linear-gradient(45deg, #ff5500, #ffaa00); height: 180px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 20px;">羊毛火球測試場</div>
+                <div class="portfolio-info">
+                    <h3>完美火球軌跡紀錄</h3>
+                    <p>成功研發出不會傷及無辜、只會精準燃燒目標物的第 7 代羊毛火球修正案。</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div style="background: linear-gradient(45deg, #aa0000, #ff3300); height: 180px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 20px;">大屯火山群地熱活化</div>
+                <div class="portfolio-info">
+                    <h3>地熱充能專案</h3>
+                    <p>引導火山底層的積壓能量，為周邊溫泉區提供穩定且源源不絕的熱源供給。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 聯絡方式 -->
+    <section id="contact">
+        <h2 class="section-title">傳信密令</h2>
+        <div class="contact-info">
+            <p>若有重要委託、火球訂製，或是防範火災學術交流，歡迎飛鴿傳書或親自拜訪：</p>
+            <div class="address">📍 陽明山 30 號火山口</div>
+            <p style="margin-top: 15px; font-size: 14px; color: #aaa;">（註：拜訪前請先穿戴好耐熱裝備，以免被現場高溫波及。）</p>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer>
+        <p>&copy; 2026 火綿羊. 本網頁受火山地熱能保護. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
